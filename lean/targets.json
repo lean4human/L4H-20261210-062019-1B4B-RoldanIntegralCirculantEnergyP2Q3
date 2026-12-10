@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062019-1B4B-RoldanIntegralCirculantEnergyP2Q3",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p$ and $q$ be distinct odd primes and set $n=p^2q^3$. Roldán's Universality Conjecture states that\n$$\nD^*=\\{1,p^2,pq,q^2,p^2q^2,pq^3\\}\n$$\nis the unique maximizer of $E(n,D)$ among all nonempty sets $D$ of proper divisors of $n$. More explicitly, $D^*$ is admissible and every admissible $D\\ne D^*$ satisfies\n$$\nE(n,D)<E(n,D^*).\n$$",
+          "title": "Roldán’s Universality Conjecture for Integral Circulant Graphs of Order p²q³",
+          "value": "The conjecture identifies the unique divisor set giving maximum adjacency energy at every order of this form. Combined with Theorem 1.2, it gives the exact maximum as a polynomial in the two primes."
+        },
+        "zh": {
+          "statement": "设 $p$ 和 $q$ 为互异奇素数，令 $n=p^2q^3$。罗尔丹的普适性猜想断言，在 $n$ 的所有非空真因子集合 $D$ 中，\n$$\nD^*=\\{1,p^2,pq,q^2,p^2q^2,pq^3\\}\n$$\n是使 $E(n,D)$ 取得最大值的唯一集合。具体而言，$D^*$ 本身符合条件，且任意符合条件的 $D\\ne D^*$ 都满足\n$$\nE(n,D)<E(n,D^*).\n$$",
+          "title": "p²q³ 阶整循环图的能量极大化（罗尔丹普适性猜想 1.3）",
+          "value": "该猜想确定了每个这类阶数上使邻接能量最大的唯一因子集合。结合定理 1.2，即可把最大能量准确写成两个素数的多项式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Diego Gerardo Roldán"
+        ],
+        "locator": "§1, Conjecture 1.3 (Universality), printed and PDF p. 3.",
+        "path": "README.md",
+        "prior_credit": "Roldán posed the conjecture, derived the energy formula for the candidate divisor set in Theorem 1.2, and reported finite verification in Proposition 1.4. The fixed TrureTuring declaration proves admissibility and strict maximality for every pair of distinct odd primes.",
+        "revision": "c94d8243faf2c5bd828ba4415919b81323d01583",
+        "sha256": "26148e3dec19f5af925f27ab5a4a25291a9c529eac54cba4e823c3ab74b1e86d"
+      },
+      "state": "preparing",
+      "target_digest": "68f9b7ce1afd2949f75c18c0a29c48247b0b5922393f7e44ab7aba122de6dd4f"
+    }
+  }
 }
