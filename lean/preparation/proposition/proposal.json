@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonempty set $D$ of proper divisors, the integral circulant graph $\\operatorname{ICG}(n,D)$ has vertex set $\\mathbb{Z}/n\\mathbb{Z}$. Vertices $a,b$ are adjacent exactly when $\\gcd((a-b)\\bmod n,\\,n)\\in D$, where the residue is taken in $\\{0,\\ldots,n-1\\}$.",
+      "id": "adjacency",
+      "lean_fragment": "def RoldanCirculantEnergyP2Q3Target.adjacency (n : ℕ) (D : Finset ℕ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  fun a b => if Nat.gcd ((a - b : Fin n) : ℕ) n ∈ D then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its energy is $E(n,D)=\\sum_{j=1}^{n}|\\lambda_j|$, where the adjacency eigenvalues $\\lambda_j$ are listed with algebraic multiplicity.",
+      "id": "energy",
+      "lean_fragment": "noncomputable def RoldanCirculantEnergyP2Q3Target.energy (n : ℕ) (D : Finset ℕ) : ℝ :=\n  (((RoldanCirculantEnergyP2Q3Target.adjacency n D).charpoly.roots).map fun x => |x|).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p$ and $q$ be distinct odd primes and set $n=p^2q^3$.",
+      "id": "prime-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q → Odd p → Odd q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A proper divisor is a positive divisor other than $n$. For each nonempty set $D$ of proper divisors,",
+      "id": "competing-sets",
+      "lean_fragment": "    ∀ D : Finset ℕ, D.Nonempty → D ⊆ (p ^ 2 * q ^ 3).properDivisors →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD^*=\\{1,p^2,pq,q^2,p^2q^2,pq^3\\}\n$$",
+      "id": "candidate",
+      "lean_fragment": "def RoldanCirculantEnergyP2Q3Target.Dstar (p q : ℕ) : Finset ℕ :=\n  {1, p ^ 2, p * q, q ^ 2, p ^ 2 * q ^ 2, p * q ^ 3}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More explicitly, $D^*$ is admissible",
+      "id": "candidate-admissibility",
+      "lean_fragment": "    RoldanCirculantEnergyP2Q3Target.Dstar p q ⊆ (p ^ 2 * q ^ 3).properDivisors ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every admissible $D\\ne D^*$ satisfies\n$$\nE(n,D)<E(n,D^*).\n$$",
+      "id": "strict-maximum",
+      "lean_fragment": "      D ≠ RoldanCirculantEnergyP2Q3Target.Dstar p q →\n      RoldanCirculantEnergyP2Q3Target.energy (p ^ 2 * q ^ 3) D <\n        RoldanCirculantEnergyP2Q3Target.energy (p ^ 2 * q ^ 3) (RoldanCirculantEnergyP2Q3Target.Dstar p q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c94d8243faf2c5bd828ba4415919b81323d01583",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses candidate admissibility and the strict energy comparison against every other nonempty proper-divisor set for all distinct odd prime pairs.",
+      "credit": "Diego Gerardo Roldán posed Conjecture 1.3 and gave the candidate's energy formula and a finite verification. The fixed TrureTuring declaration proves the full conjecture.",
+      "motivation": "The order p²q³ gives a two-prime family in which the divisor set controls the adjacency spectrum. Identifying its unique maximiser determines the extremal adjacency energy.",
+      "statement": "Let $p$ and $q$ be distinct odd primes and set $n=p^2q^3$. Roldán's Universality Conjecture states that\n$$\nD^*=\\{1,p^2,pq,q^2,p^2q^2,pq^3\\}\n$$\nis the unique maximizer of $E(n,D)$ among all nonempty sets $D$ of proper divisors of $n$. More explicitly, $D^*$ is admissible and every admissible $D\\ne D^*$ satisfies\n$$\nE(n,D)<E(n,D^*).\n$$",
+      "title": "Roldán’s Universality Conjecture for Integral Circulant Graphs of Order p²q³"
+    },
+    "zh": {
+      "contribution": "冻结命题明确要求候选集符合真因子条件，并断言对每对互异奇素数，候选集的邻接能量严格大于其他所有符合条件的非空集。",
+      "credit": "Diego Gerardo Roldán 提出猜想 1.3，给出候选集的能量公式和有限范围验证。固定的 TrureTuring 声明证明了完整猜想。",
+      "motivation": "在 p²q³ 阶的两素数幂族中，除数集决定整循环图的邻接谱。确定唯一的极大化除数集即可确定这一族的最大邻接能量。",
+      "statement": "设 $p$ 和 $q$ 为互异奇素数，令 $n=p^2q^3$。罗尔丹的普适性猜想断言，在 $n$ 的所有非空真因子集合 $D$ 中，\n$$\nD^*=\\{1,p^2,pq,q^2,p^2q^2,pq^3\\}\n$$\n是使 $E(n,D)$ 取得最大值的唯一集合。具体而言，$D^*$ 本身符合条件，且任意符合条件的 $D\\ne D^*$ 都满足\n$$\nE(n,D)<E(n,D^*).\n$$",
+      "title": "p²q³ 阶整循环图的能量极大化（罗尔丹普适性猜想 1.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062019-1B4B-RoldanIntegralCirculantEnergyP2Q3",
+  "review_scope": {
+    "boundary_cases": "The least odd prime three is allowed in either coordinate. The proper-divisor requirement excludes n, and the competitor condition excludes both the empty set and Dstar.",
+    "correspondence": {
+      "conclusion": "The specified set belongs to the domain and every distinct competing set has strictly smaller adjacency energy at the same order.",
+      "correspondence": "The exact manuscript and Lean substrings account for the prime domain, adjacency, energy, competing-set domain, six entries, attainment and strictness.",
+      "definitions": "Fin n gives the residue representatives. The real symmetric gcd adjacency and the sum of its absolute characteristic roots realize the source's definitions.",
+      "hypotheses": "Both primes are natural, prime, unequal and odd, and each competing set is a nonempty subset of the positive divisors excluding the order.",
+      "reviewer": "site-review-_KO39ph9t6AE1aWR-_QiqfIRpDT67_amefygbHVMhsM",
+      "scope": "The statement covers all pairs at exponents two and three, and the formal proof is due to the pinned TrureTuring declaration. Roldán's preprint supplies the conjecture, candidate energy and finite verification.",
+      "source_statement": "Section 1, Conjecture 1.3 (Universality), printed and PDF page 3, asks for the prescribed set to be the unique energy maximiser for every distinct odd prime pair."
+    },
+    "dependencies": "Target.lean imports Mathlib for finite sets, modular finite arithmetic, matrices and characteristic roots. The separately pinned TrureTuring result supplies the proof citation.",
+    "domains": "Natural ordered prime parameters fix the graph order, with vertices indexed by residues, divisor sets indexed by positive integers and energy taking real values.",
+    "nonvacuity": "The ordered pair (5,3) is eligible, the candidate contains 1 and the singleton {1} is a distinct admissible competitor.",
+    "preparer": "site-publication-c94d8243faf2c5bd828ba4415919b81323d01583",
+    "reviewer": "site-review-_KO39ph9t6AE1aWR-_QiqfIRpDT67_amefygbHVMhsM",
+    "source_sha256": "26148e3dec19f5af925f27ab5a4a25291a9c529eac54cba4e823c3ab74b1e86d",
+    "target_digest": "68f9b7ce1afd2949f75c18c0a29c48247b0b5922393f7e44ab7aba122de6dd4f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Diego Gerardo Roldán"
+    ],
+    "locator": "§1, Conjecture 1.3 (Universality), printed and PDF p. 3.",
+    "path": "README.md",
+    "prior_credit": "Roldán posed the conjecture, derived the energy formula for the candidate divisor set in Theorem 1.2, and reported finite verification in Proposition 1.4. The fixed TrureTuring declaration proves admissibility and strict maximality for every pair of distinct odd primes.",
+    "revision": "c94d8243faf2c5bd828ba4415919b81323d01583",
+    "sha256": "26148e3dec19f5af925f27ab5a4a25291a9c529eac54cba4e823c3ab74b1e86d"
+  },
+  "source_digest": "26148e3dec19f5af925f27ab5a4a25291a9c529eac54cba4e823c3ab74b1e86d",
+  "sources": {
+    "README.md": {
+      "sha256": "26148e3dec19f5af925f27ab5a4a25291a9c529eac54cba4e823c3ab74b1e86d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef RoldanCirculantEnergyP2Q3Target.adjacency (n : ℕ) (D : Finset ℕ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  fun a b => if Nat.gcd ((a - b : Fin n) : ℕ) n ∈ D then 1 else 0\n\nnoncomputable def RoldanCirculantEnergyP2Q3Target.energy (n : ℕ) (D : Finset ℕ) : ℝ :=\n  (((RoldanCirculantEnergyP2Q3Target.adjacency n D).charpoly.roots).map fun x => |x|).sum\n\ndef RoldanCirculantEnergyP2Q3Target.Dstar (p q : ℕ) : Finset ℕ :=\n  {1, p ^ 2, p * q, q ^ 2, p ^ 2 * q ^ 2, p * q ^ 3}\n\ndef wishpool_target_prop : Prop :=\n  ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q → Odd p → Odd q →\n    RoldanCirculantEnergyP2Q3Target.Dstar p q ⊆ (p ^ 2 * q ^ 3).properDivisors ∧\n    ∀ D : Finset ℕ, D.Nonempty → D ⊆ (p ^ 2 * q ^ 3).properDivisors →\n      D ≠ RoldanCirculantEnergyP2Q3Target.Dstar p q →\n      RoldanCirculantEnergyP2Q3Target.energy (p ^ 2 * q ^ 3) D <\n        RoldanCirculantEnergyP2Q3Target.energy (p ^ 2 * q ^ 3) (RoldanCirculantEnergyP2Q3Target.Dstar p q)\n",
+    "state": "preparing",
+    "target_digest": "68f9b7ce1afd2949f75c18c0a29c48247b0b5922393f7e44ab7aba122de6dd4f"
+  },
+  "target_id": "proposition"
+}

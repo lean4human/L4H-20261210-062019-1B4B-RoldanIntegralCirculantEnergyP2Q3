@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For a=b the residue is zero and the gcd is n. Swapping a and b preserves the gcd, including when the residue is zero.",
+      "clause": "adjacency",
+      "conclusion": "The entry equals one exactly when the gcd belongs to D, as required for the adjacency matrix of the integral circulant graph.",
+      "definitions": "Fin n represents residues by 0 through n−1. Its subtraction supplies the residue of a−b, whose gcd with n is independent of the representative.",
+      "dependencies": "The graph definition uses Mathlib Fin subtraction, Nat.gcd, Finset membership and finite real matrices.",
+      "hypotheses": "The theorem specializes the definition to positive n and proper divisors, so n is absent from the chosen set and the diagonal is zero.",
+      "nonvacuity": "The orders in scope are positive and the set {1} is admissible. Residues 0 and 1 are adjacent for this set.",
+      "quantifiers": "For each admissible order and divisor set the matrix entry is specified for every ordered pair of residues a and b.",
+      "scope_and_credit": "The gcd graph is defined in Roldán's §1, p. 1. The frozen matrix is a representative-based presentation of that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated roots retain their multiplicity and zero roots contribute zero. Starting the eigenvalue list at one leaves its multiset unchanged.",
+      "clause": "energy",
+      "conclusion": "Real symmetry makes every eigenvalue real, so the sum of absolute real characteristic roots is exactly E(n,D).",
+      "definitions": "The real characteristic polynomial roots form a multiset. Mapping absolute value and summing records algebraic multiplicity.",
+      "dependencies": "The definition uses Mathlib matrix characteristic polynomials, polynomial roots with multiplicities, absolute value and multiset sum.",
+      "hypotheses": "The gcd adjacency is real symmetric because gcd of the residue difference with n is invariant under exchanging its arguments.",
+      "nonvacuity": "For each admissible positive n the adjacency matrix has n eigenvalues counted with multiplicity, providing the complete spectral list.",
+      "quantifiers": "The energy is assigned to each admissible n and D. The sum ranges over the n adjacency eigenvalues with their repetitions.",
+      "scope_and_credit": "Roldán §1, p. 1 supplies the adjacency-energy definition and uses Fourier indices 0 through n−1 in equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either prime may equal three. The prime two and coincident primes are excluded by the explicit premises.",
+      "clause": "prime-domain",
+      "conclusion": "For every such ordered pair the target requires candidate admissibility and strict maximality at the associated order.",
+      "definitions": "The natural number p occupies exponent two and q occupies exponent three in the order p²q³ throughout the target.",
+      "dependencies": "The domain uses Mathlib Nat.Prime and Odd together with natural powers, multiplication and propositional inequality.",
+      "hypotheses": "The two primality premises, p ≠ q and the two oddness premises are exactly the hypotheses of Conjecture 1.3.",
+      "nonvacuity": "Both ordered pairs (3,5) and (5,3) satisfy the hypotheses and yield orders 1125 and 675, respectively.",
+      "quantifiers": "The outer universal quantifiers range over every ordered pair of natural numbers p and q with the stated prime conditions.",
+      "scope_and_credit": "The quantifiers follow Roldán's Conjecture 1.3, with the full odd-prime range stated explicitly on p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is outside the source domain and the divisor n is excluded. The singleton {1} is allowed because n exceeds one.",
+      "clause": "competing-sets",
+      "conclusion": "Every nonempty subset of the proper divisors enters the admissible domain and receives the strict comparison precisely when different from Dstar.",
+      "definitions": "Nat.properDivisors is the finite set of positive divisors of n with n removed. Finset represents each divisor set without repeated members.",
+      "dependencies": "Mathlib supplies finite sets, their nonemptiness and subset relations, and the finite proper-divisor operation.",
+      "hypotheses": "The inner guards require D.Nonempty and containment in the proper divisors of n. The strict comparison further requires D ≠ Dstar p q.",
+      "nonvacuity": "The admissible competitor {1} differs from Dstar since p² belongs to Dstar and p² exceeds one.",
+      "quantifiers": "At each permitted ordered prime pair the inner universal quantifier covers every finite set D of natural numbers satisfying the guards.",
+      "scope_and_credit": "Both the definition of ICG in §1 and the domain of Roldán's Conjecture 1.3 require a nonempty set of proper divisors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final element is pq³. Its p-exponent is one, so it remains below the exponent pair (2,3) of the forbidden divisor n.",
+      "clause": "candidate",
+      "conclusion": "The finite set used in the admissibility and maximality clauses is exactly Roldán's designated D-star.",
+      "definitions": "The Lean Finset literal has entries 1, p², pq, q², p²q² and pq³, with the exponent on each individual prime as stated.",
+      "dependencies": "The candidate is specified by ordinary natural products and powers in a Mathlib Finset literal.",
+      "hypotheses": "Distinct primality makes the six exponent pairs give distinct integers. Oddness is an additional hypothesis of the conjecture.",
+      "nonvacuity": "The literal contains 1 for every pair. Its other five entries have distinct prime-exponent pairs and are all positive.",
+      "quantifiers": "The same six monomials define Dstar separately for each permitted ordered pair of primes.",
+      "scope_and_credit": "The six monomials occur in Roldán's Theorem 1.1 and again in the statement of Conjecture 1.3 on p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The member pq³ has the full q-exponent but smaller p-exponent. The order p²q³ itself cannot occur in the candidate.",
+      "clause": "candidate-admissibility",
+      "conclusion": "The first conjunct certifies the subset condition. Membership of 1 in the literal supplies the remaining nonemptiness condition.",
+      "definitions": "The candidate is the six-entry Finset. Containment in Nat.properDivisors means every entry divides n and lies strictly below n.",
+      "dependencies": "This check uses finite-set membership, natural divisibility, and the strict upper bound of Mathlib's proper-divisor API.",
+      "hypotheses": "The primes exceed one, so each listed exponent pair lies within (2,3) and has at least one strictly smaller coordinate.",
+      "nonvacuity": "The candidate is a valid nonempty choice for every pair under the source hypotheses, so the claimed maximum is attained by an admissible object.",
+      "quantifiers": "The first conjunct is an obligation for every ordered pair meeting primality, distinctness and oddness.",
+      "scope_and_credit": "Admissibility is implicit in the assertion that D-star is a maximiser over the domain of Conjecture 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate itself is outside the strict comparison. The comparison has the same direction at p=3 or q=3 as at larger primes.",
+      "clause": "strict-maximum",
+      "conclusion": "The strict inequality puts every other admissible set below the admissible candidate, which is equivalent to its unique maximality.",
+      "definitions": "Both sides use the same order and the same real adjacency energy. The left side uses the competitor and the right side uses Dstar.",
+      "dependencies": "The target uses the energy definition and the strict order on the reals. The pinned TrureTuring theorem supplies the proof of the full proposition.",
+      "hypotheses": "The comparison retains both divisor-set guards and the distinctness test D ≠ Dstar after the shared ordered-prime hypotheses.",
+      "nonvacuity": "For example, at (p,q)=(5,3) the competitor {1} is admissible and distinct from the candidate, so this case requires a genuine comparison.",
+      "quantifiers": "At every eligible pair the comparison is universally quantified over the nonempty proper-divisor sets distinct from the candidate.",
+      "scope_and_credit": "Roldán posed the universal strict comparison as Conjecture 1.3 and reported finite verification. TrureTuring proves the comparison for the full stated domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3730d2ffc1f080bd710a96fc553c8b5b2e7f0784729efc0554f58e8f6d6f5a6f",
+  "repository": "lean4human/L4H-20261210-062019-1B4B-RoldanIntegralCirculantEnergyP2Q3",
+  "reviewer_operation": "site-review-_KO39ph9t6AE1aWR-_QiqfIRpDT67_amefygbHVMhsM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Roldán's arXiv:2604.09491v1 §1 defines the gcd adjacency graph on residues and energy as the absolute adjacency spectrum with multiplicity. Conjecture 1.3 ranges over all ordered distinct odd prime pairs and all nonempty subsets of the proper divisors of p²q³. The clauses account for the prime domain, graph, energy, all six prescribed monomials, the candidate's own admissibility and the strict comparison with every eligible distinct rival. The target includes the subset obligation explicitly and contains 1 in the candidate to guarantee nonemptiness. Theorem 1.2 concerns the energy of the prescribed set and Proposition 1.4 gives finite-range evidence. Section 5 identifies universal unique maximality as open in this version.",
+  "source_digest": "26148e3dec19f5af925f27ab5a4a25291a9c529eac54cba4e823c3ab74b1e86d",
+  "target_id": "proposition"
+}
